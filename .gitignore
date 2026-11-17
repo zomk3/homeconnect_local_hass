@@ -17,3 +17,6 @@ uv.lock
 .DS_Store
 .vscode/settings.json
 devcontainer.env
+
+# graphify knowledge graph
+graphify-out/
