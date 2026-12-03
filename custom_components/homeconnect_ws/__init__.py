@@ -7,7 +7,7 @@ import logging
 from copy import deepcopy
 from dataclasses import dataclass
 from pathlib import Path
-from typing import TYPE_CHECKING, Never
+from typing import TYPE_CHECKING, Any, Never
 
 import voluptuous as vol
 from homeassistant.config_entries import ConfigEntry
@@ -203,22 +203,27 @@ async def async_setup_entry(
     coordinator = HomeConnectCoordinator(hass, config_entry, description)
 
     appliance = coordinator.appliance
+    # DeviceInfo is a dataclass in current Home Assistant; setting its fields
+    # item-style is deprecated, so pass every optional field to the constructor.
+    optional_info: dict[str, Any] = {}
+
+    if mac := appliance.info.get("mac"):
+        optional_info["connections"] = {(CONNECTION_NETWORK_MAC, format_mac(mac))}
+
+    if brand := appliance.info.get("brand"):
+        optional_info["manufacturer"] = brand.capitalize()
+
+    if (type_ := appliance.info.get("type")) and brand:
+        optional_info["name"] = f"{brand.capitalize()} {type_}"
+
     device_info = DeviceInfo(
         hw_version=appliance.info.get("hwVersion"),
         identifiers={(DOMAIN, config_entry.unique_id)},
         model=f"{appliance.info.get('type')}",
         model_id=appliance.info.get("vib"),
         sw_version=appliance.info.get("swVersion"),
+        **optional_info,
     )
-
-    if mac := appliance.info.get("mac"):
-        device_info["connections"] = {(CONNECTION_NETWORK_MAC, format_mac(mac))}
-
-    if brand := appliance.info.get("brand"):
-        device_info["manufacturer"] = brand.capitalize()
-
-    if (type_ := appliance.info.get("type")) and brand:
-        device_info["name"] = f"{brand.capitalize()} {type_}"
 
     available_entities = get_available_entities(appliance)
 
