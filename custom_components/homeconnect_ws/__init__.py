@@ -286,6 +286,19 @@ async def async_setup_entry(
     appliance = coordinator.appliance
     if config_entry.unique_id is None:
         raise ConfigEntryError(translation_domain=DOMAIN, translation_key="missing_unique_id")
+    # DeviceInfo is a dataclass in current Home Assistant; setting its fields
+    # item-style is deprecated, so pass every optional field to the constructor.
+    optional_info: dict[str, Any] = {}
+
+    if mac := appliance.info.get("mac"):
+        optional_info["connections"] = {(CONNECTION_NETWORK_MAC, format_mac(mac))}
+
+    if brand := appliance.info.get("brand"):
+        optional_info["manufacturer"] = brand.capitalize()
+
+    if (type_ := appliance.info.get("type")) and brand:
+        optional_info["name"] = f"{brand.capitalize()} {type_}"
+
     device_info = DeviceInfo(
         hw_version=appliance.info.get("hwVersion"),
         identifiers={(DOMAIN, config_entry.unique_id)},
@@ -296,16 +309,8 @@ async def async_setup_entry(
         model_id=appliance.info.get("eNumber") or appliance.info.get("vib"),
         serial_number=appliance.info.get("serialNumber"),
         sw_version=appliance.info.get("swVersion"),
+        **optional_info,
     )
-
-    if mac := appliance.info.get("mac"):
-        device_info["connections"] = {(CONNECTION_NETWORK_MAC, format_mac(mac))}
-
-    if brand := appliance.info.get("brand"):
-        device_info["manufacturer"] = brand.capitalize()
-
-    if (type_ := appliance.info.get("type")) and brand:
-        device_info["name"] = f"{brand.capitalize()} {type_}"
 
     if power_state_range := config_entry.data.get(CONF_POWER_STATE_RANGE):
         # So the power switch or select matches what the appliance accepts, before it connects
