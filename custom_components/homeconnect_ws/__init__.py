@@ -287,19 +287,14 @@ async def async_setup_entry(
     if config_entry.unique_id is None:
         raise ConfigEntryError(translation_domain=DOMAIN, translation_key="missing_unique_id")
     # DeviceInfo is a dataclass in current Home Assistant; setting its fields
-    # item-style is deprecated, so pass every optional field to the constructor.
-    optional_info: dict[str, Any] = {}
-
-    if mac := appliance.info.get("mac"):
-        optional_info["connections"] = {(CONNECTION_NETWORK_MAC, format_mac(mac))}
-
-    if brand := appliance.info.get("brand"):
-        optional_info["manufacturer"] = brand.capitalize()
-
-    if (type_ := appliance.info.get("type")) and brand:
-        optional_info["name"] = f"{brand.capitalize()} {type_}"
-
+    # item-style is deprecated, so pass every field to the constructor.
+    mac = appliance.info.get("mac")
+    brand = appliance.info.get("brand")
+    type_ = appliance.info.get("type")
     device_info = DeviceInfo(
+        connections={(CONNECTION_NETWORK_MAC, format_mac(mac))} if mac else set(),
+        manufacturer=brand.capitalize() if brand else None,
+        name=f"{brand.capitalize()} {type_}" if brand and type_ else None,
         hw_version=appliance.info.get("hwVersion"),
         identifiers={(DOMAIN, config_entry.unique_id)},
         model=f"{appliance.info.get('type')}",
@@ -309,7 +304,6 @@ async def async_setup_entry(
         model_id=appliance.info.get("eNumber") or appliance.info.get("vib"),
         serial_number=appliance.info.get("serialNumber"),
         sw_version=appliance.info.get("swVersion"),
-        **optional_info,
     )
 
     if power_state_range := config_entry.data.get(CONF_POWER_STATE_RANGE):
