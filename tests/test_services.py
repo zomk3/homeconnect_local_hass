@@ -22,9 +22,10 @@ if TYPE_CHECKING:
 async def _device_id(hass: HomeAssistant) -> str:
     entry = CONFIG_ENTRIES[0]
     assert await setup_config_entry(hass, entry)
-    device = dr.async_get(hass).async_get_device(identifiers={(DOMAIN, entry.unique_id)})
-    assert device
-    return device.id
+    devices = dr.async_entries_for_config_entry(dr.async_get(hass), entry.entry_id)
+    assert len(devices) == 1
+    assert (DOMAIN, entry.unique_id) in devices[0].identifiers
+    return devices[0].id
 
 
 @pytest.mark.parametrize(

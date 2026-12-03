@@ -127,7 +127,6 @@ def mock_appliance(
         psk64 = None
         iv64 = None
     appliance = MockAppliance(DEVICE_DESCRIPTION, "host", "mock_app", "mock_app_id", psk64, iv64)
-    appliance.session.connected = True
     monkeypatch.setattr(coordinator, "HomeAppliance", Mock(return_value=appliance))
     monkeypatch.setattr(coordinator.HomeConnectCoordinator, "connected", True)
 
