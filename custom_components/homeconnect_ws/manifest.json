@@ -27,7 +27,7 @@
   ],
   "quality_scale": "platinum",
   "requirements": [
-    "home-disconnect @ https://github.com/zomk3/homeconnect_local_hass/releases/download/2.0.0b802/home_disconnect-2.0.0b13.post1-py3-none-any.whl"
+    "home-disconnect @ https://github.com/zomk3/homeconnect_local_hass/releases/download/2.0.0b803/home_disconnect-2.0.0b13.post2-py3-none-any.whl"
   ],
   "version": "0.0.0",
   "zeroconf": [
