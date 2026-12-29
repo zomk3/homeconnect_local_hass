@@ -701,6 +701,9 @@
       }
     },
     "sensor": {
+      "sensor_laundry_peak_spin_speed": {
+        "name": "Maximale centrifugesnelheid"
+      },
       "sensor_oven_used_heating_mode": {
         "name": "Verwarmingsmodus",
         "state": {
@@ -1684,6 +1687,13 @@
       }
     },
     "select": {
+      "select_interior_light_mode": {
+        "name": "Modus binnenverlichting",
+        "state": {
+          "applianceondooropen": "Bij ingeschakeld apparaat en open deur",
+          "alwaysondooropen": "Altijd bij open deur"
+        }
+      },
       "select_date_format": {
         "name": "Datumnotatie",
         "state": {
@@ -3290,6 +3300,9 @@
       }
     },
     "number": {
+      "number_oven_meatprobe_temperature": {
+        "name": "Doeltemperatuur braadthermometer"
+      },
       "number_cooking_button_tone_volume": {
         "name": "Volume toetstoon"
       },
