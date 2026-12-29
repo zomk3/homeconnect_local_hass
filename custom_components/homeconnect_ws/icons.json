@@ -386,6 +386,9 @@
             }
         },
         "sensor": {
+            "sensor_laundry_peak_spin_speed": {
+                "default": "mdi:rotate-right"
+            },
             "sensor_stopwatch_time": {
                 "default": "mdi:timer-outline"
             },
@@ -551,6 +554,9 @@
             }
         },
         "select": {
+            "select_interior_light_mode": {
+                "default": "mdi:lightbulb-auto"
+            },
             "select_date_format": {
                 "default": "mdi:calendar"
             },
@@ -760,6 +766,9 @@
             }
         },
         "number": {
+            "number_oven_meatprobe_temperature": {
+                "default": "mdi:thermometer-probe"
+            },
             "number_cooking_button_tone_volume": {
                 "default": "mdi:volume-high"
             },

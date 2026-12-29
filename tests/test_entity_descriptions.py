@@ -1128,3 +1128,49 @@ async def test_dishwasher_gap_illumination_switch(
     )
     switches = entity_descriptions.get_available_entities(appliance)["switch"]
     assert [description.key for description in switches] == ["switch_gap_illumination"]
+
+
+@pytest.mark.parametrize(
+    ("section", "entity", "platform", "key"),
+    [
+        (
+            "setting",
+            "Dishcare.Dishwasher.Setting.InteriorLight",
+            "light",
+            "light_internal",
+        ),
+        (
+            "setting",
+            "Dishcare.Dishwasher.Setting.InteriorLightMode",
+            "select",
+            "select_interior_light_mode",
+        ),
+        (
+            "status",
+            "LaundryCare.Washer.Status.ProcessingData.PeakFinalSpinSpeed",
+            "sensor",
+            "sensor_laundry_peak_spin_speed",
+        ),
+        (
+            "option",
+            "Cooking.Oven.Option.MeatProbeTemperature",
+            "number",
+            "number_oven_meatprobe_temperature",
+        ),
+    ],
+)
+async def test_entities_taken_from_upstream(
+    mock_homeconnect_appliance: MockApplianceFactory,
+    section: str,
+    entity: str,
+    platform: str,
+    key: str,
+) -> None:
+    """Each of these appliance features gets its entity."""
+    appliance = await mock_homeconnect_appliance(description={section: [_status(1, entity)]})
+
+    descriptions = entity_descriptions.get_available_entities(appliance)[platform]
+
+    assert [(description.key, description.entity) for description in descriptions] == [
+        (key, entity)
+    ]

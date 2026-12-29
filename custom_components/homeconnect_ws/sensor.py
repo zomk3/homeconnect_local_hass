@@ -12,6 +12,7 @@ from homeassistant.components.binary_sensor.const import BinarySensorDeviceClass
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
 from homeassistant.const import (
     PERCENTAGE,
+    REVOLUTIONS_PER_MINUTE,
     SIGNAL_STRENGTH_DECIBELS_MILLIWATT,
     EntityCategory,
     UnitOfEnergy,
@@ -844,6 +845,12 @@ SENSOR_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             # 0 means the load hasn't been measured yet, and some washers send 65535 (0xFFFF)
             # when a program finishes (fork issue #254)
             value_fn=lambda value: None if value in (0, 0xFFFF) else value,
+        ),
+        HCSensorEntityDescription(
+            key="sensor_laundry_peak_spin_speed",
+            entity="LaundryCare.Washer.Status.ProcessingData.PeakFinalSpinSpeed",
+            state_class=SensorStateClass.MEASUREMENT,
+            native_unit_of_measurement=REVOLUTIONS_PER_MINUTE,
         ),
         HCSensorEntityDescription(
             key="sensor_laundry_detergent_consumed",

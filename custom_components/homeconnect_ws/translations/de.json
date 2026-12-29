@@ -752,6 +752,9 @@
       }
     },
     "sensor": {
+      "sensor_laundry_peak_spin_speed": {
+        "name": "Maximale Schleuderdrehzahl"
+      },
       "sensor_oven_used_heating_mode": {
         "name": "Aktiver Heizmodus",
         "state": {
@@ -2551,6 +2554,13 @@
       }
     },
     "select": {
+      "select_interior_light_mode": {
+        "name": "Modus Innenbeleuchtung",
+        "state": {
+          "applianceondooropen": "Bei eingeschaltetem Gerät und offener Tür",
+          "alwaysondooropen": "Immer bei offener Tür"
+        }
+      },
       "select_drying_assistant_all_programs": {
         "name": "Trocknungsassistent Alle Programme",
         "state": {
@@ -4988,6 +4998,9 @@
       }
     },
     "number": {
+      "number_oven_meatprobe_temperature": {
+        "name": "Bratenthermometer Zieltemperatur"
+      },
       "number_fill_quantity": {
         "name": "Füllmenge"
       },

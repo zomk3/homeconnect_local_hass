@@ -305,6 +305,14 @@ COOKING_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             native_unit_of_measurement=UnitOfTemperature.FAHRENHEIT,
             mode=NumberMode.AUTO,
         ),
+        # Older ovens' meat probe target. Newer ones have MeatProbeTemperatureV2, a select.
+        HCNumberEntityDescription(
+            key="number_oven_meatprobe_temperature",
+            entity="Cooking.Oven.Option.MeatProbeTemperature",
+            device_class=NumberDeviceClass.TEMPERATURE,
+            native_unit_of_measurement=UnitOfTemperature.CELSIUS,
+            mode=NumberMode.AUTO,
+        ),
         HCNumberEntityDescription(
             key="number_oven_weight",
             entity=OptionKey.COOKING_OVEN_WEIGHT,

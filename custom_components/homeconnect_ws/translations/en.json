@@ -748,6 +748,9 @@
       }
     },
     "sensor": {
+      "sensor_laundry_peak_spin_speed": {
+        "name": "Peak spin speed"
+      },
       "sensor_oven_used_heating_mode": {
         "name": "Used Heating mode",
         "state": {
@@ -2377,6 +2380,13 @@
       }
     },
     "select": {
+      "select_interior_light_mode": {
+        "name": "Internal light mode",
+        "state": {
+          "applianceondooropen": "On when appliance on and door open",
+          "alwaysondooropen": "Always on when door open"
+        }
+      },
       "select_drying_assistant_all_programs": {
         "name": "Drying Assistant All Programs",
         "state": {
@@ -4624,6 +4634,9 @@
       }
     },
     "number": {
+      "number_oven_meatprobe_temperature": {
+        "name": "Meat probe target temperature"
+      },
       "number_fill_quantity": {
         "name": "Fill quantity"
       },
